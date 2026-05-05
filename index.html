@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HydroTracker | Premium Hydration</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Background Glow Blobs -->
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+    <div class="glow-blob blob-3"></div>
+
+    <div id="app">
+      <header>
+        <div class="user-info">
+          <p class="greeting">Good morning,</p>
+          <h2 class="username">Hydrated King 💧</h2>
+        </div>
+        <div class="streak-badge" id="streakDisplay">
+          <i data-lucide="flame" class="streak-icon"></i>
+          <span id="streakCountHeader">5 Days</span>
+        </div>
+      </header>
+
+      <main>
+        <!-- HOME VIEW -->
+        <div id="view-home" class="view active-view">
+          <!-- 2. Progress Ring -->
+          <section class="progress-container">
+            <div class="water-ring">
+              <svg class="ring-svg" viewBox="0 0 240 240">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#06b6d4" />
+                  </linearGradient>
+                </defs>
+                <circle class="ring-bg" cx="120" cy="120" r="105"></circle>
+                <circle id="progressCircle" class="ring-progress" cx="120" cy="120" r="105" stroke-dasharray="660" stroke-dashoffset="660"></circle>
+              </svg>
+              <div class="stats-overlay">
+                <h1 id="currentPercent">0%</h1>
+                <p id="currentVolumeText" class="vol-text">0 ml</p>
+                <p id="goalText" class="goal-text">Daily Goal: 2500 ml</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Hydration Score -->
+          <div class="score-container">
+            <div id="hydrationScore" class="score-pill">
+              <span class="score-label">Hydration Score</span>
+              <span id="scoreValue" class="score-value">0</span>
+            </div>
+          </div>
+
+          <!-- 3. Quick Log Section -->
+          <section class="quick-log-section">
+            <div class="section-label">QUICK LOG</div>
+            <div class="quick-log-grid">
+              <button class="log-btn" data-amount="150">
+                <span class="emoji-icon">💧</span>
+                <span class="ml-number">150ml</span>
+                <span class="btn-label">Small</span>
+              </button>
+              <button class="log-btn" data-amount="250">
+                <span class="emoji-icon">🥛</span>
+                <span class="ml-number">250ml</span>
+                <span class="btn-label">Cup</span>
+              </button>
+              <button class="log-btn" data-amount="500">
+                <span class="emoji-icon">🥤</span>
+                <span class="ml-number">500ml</span>
+                <span class="btn-label">Bottle</span>
+              </button>
+              
+              <!-- Custom Button / Input -->
+              <div class="custom-log-container">
+                <button class="log-btn custom-btn" id="customBtn">
+                  <span class="emoji-icon">➕</span>
+                  <span class="ml-number">Custom</span>
+                  <span class="btn-label">Log</span>
+                </button>
+                <div class="custom-input-wrapper" id="customInputWrapper">
+                  <input type="number" id="customInput" placeholder="ml" inputmode="numeric">
+                  <button id="customSubmit">✓</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Weekly Insights Card -->
+          <section class="insights-section">
+            <div class="section-label">HISTORY</div>
+            <div class="glass-card">
+              <div class="card-header">
+                <h3>Weekly Insights</h3>
+                <a href="#" id="viewHistory">View All</a>
+              </div>
+              
+              <div class="stat-chips">
+                <div class="chip">
+                  <span class="chip-label">Avg/Day</span>
+                  <span class="chip-val">2.1L</span>
+                </div>
+                <div class="chip">
+                  <span class="chip-label">Goal Rate</span>
+                  <span class="chip-val">85%</span>
+                </div>
+                <div class="chip">
+                  <span class="chip-label">Total</span>
+                  <span class="chip-val">14.5L</span>
+                </div>
+              </div>
+
+              <div class="chart-container">
+                <canvas id="weeklyChart"></canvas>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Streak Card -->
+          <section class="streak-section">
+             <div class="section-label">MILESTONES</div>
+             <div class="glass-card streak-card">
+               <div class="streak-header">
+                 <div class="streak-info">
+                   <h3 id="streakCount">5 Day Streak</h3>
+                   <p class="best-streak">Best: 12 days</p>
+                 </div>
+                 <div class="streak-icon-large">🔥</div>
+               </div>
+               
+               <div class="streak-days">
+                 <div class="day-dot completed">M</div>
+                 <div class="day-dot completed">T</div>
+                 <div class="day-dot completed">W</div>
+                 <div class="day-dot missed">T</div>
+                 <div class="day-dot completed">F</div>
+                 <div class="day-dot today pulse">S</div>
+                 <div class="day-dot future">S</div>
+               </div>
+             </div>
+          </section>
+
+          <!-- 6. Reminders Card -->
+          <section class="reminders-section">
+            <div class="section-label">NOTIFICATIONS</div>
+            <div class="glass-card reminders-card">
+              <div class="reminder-info">
+                <h3>Smart Reminders</h3>
+                <p id="nextReminderText">Next: 3:00 PM · Every 2h</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="reminderToggle" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <!-- HISTORY VIEW -->
+        <div id="view-history" class="view">
+          <div class="section-label">INSIGHTS</div>
+          
+          <div class="history-stats">
+            <div class="glass-card stat-card">
+              <span class="stat-label">Best Day</span>
+              <span id="bestDayVal" class="stat-value">0ml</span>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-label">This Month</span>
+              <span id="monthTotalVal" class="stat-value">0L</span>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-label">Perfect Days</span>
+              <span id="perfectDaysVal" class="stat-value">0</span>
+            </div>
+          </div>
+
+          <div class="tab-switcher glass">
+            <button class="tab-btn active" data-tab="week">This Week</button>
+            <button class="tab-btn" data-tab="month">This Month</button>
+          </div>
+
+          <div id="historyList" class="history-list">
+            <!-- Logs injected by JS -->
+            <div class="empty-state">
+              <i data-lucide="calendar-x2" class="empty-icon"></i>
+              <p>No logs found for this period</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- REWARDS VIEW -->
+        <div id="view-rewards" class="view">
+          <div class="section-label">ACHIEVEMENTS</div>
+          <div class="rewards-progress">
+             <span id="badgesCountText">0 of 6 badges unlocked</span>
+             <div class="progress-bar-bg"><div id="badgesProgressBar" class="progress-bar-fill"></div></div>
+          </div>
+          
+          <div id="badgesGrid" class="badges-grid">
+            <!-- Badges injected by JS -->
+          </div>
+        </div>
+
+        <!-- SETTINGS VIEW -->
+        <div id="view-settings" class="view">
+          <div class="section-label">PERSONALIZE GOAL</div>
+          <div class="glass-card settings-card">
+            <div class="input-group">
+              <label>Weight (kg)</label>
+              <input type="number" id="weightInput" class="custom-form-control" value="70">
+            </div>
+            <div class="input-group">
+              <label>Activity Level</label>
+              <select id="activityInput" class="custom-form-control">
+                <option value="sedentary">Sedentary</option>
+                <option value="moderate" selected>Moderate</option>
+                <option value="active">Very Active</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Climate</label>
+              <select id="climateInput" class="custom-form-control">
+                <option value="cool">Cool / Normal</option>
+                <option value="hot" selected>Hot / Humid</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Manual Goal (ml)</label>
+              <input type="number" id="manualGoalInput" class="custom-form-control" placeholder="Optional (e.g. 2150)">
+            </div>
+            <button id="saveSettings" class="btn-primary">Save Target</button>
+          </div>
+        </div>
+      </main>
+
+      <nav class="bottom-nav">
+        <a href="#" class="nav-item active" data-tab="home">
+          <i data-lucide="home"></i>
+          <span>Home</span>
+          <div class="active-dot"></div>
+        </a>
+        <a href="#" class="nav-item" data-tab="history">
+          <i data-lucide="bar-chart-2"></i>
+          <span>History</span>
+          <div class="active-dot"></div>
+        </a>
+        <a href="#" class="nav-item" data-tab="rewards">
+          <i data-lucide="award"></i>
+          <span>Rewards</span>
+          <div class="active-dot"></div>
+        </a>
+        <a href="#" class="nav-item" data-tab="settings">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+          <div class="active-dot"></div>
+        </a>
+      </nav>
+
+      <!-- Toast Container -->
+      <div id="toastContainer" class="toast-container"></div>
+
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
